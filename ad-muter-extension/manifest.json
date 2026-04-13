@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Ad Audio Muter",
+  "version": "1.0.0",
+  "description": "Automatically mutes audio during video ads on YouTube and other sites, then restores sound when the ad ends.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.twitch.tv/*",
+    "*://*.dailymotion.com/*",
+    "*://*.vimeo.com/*",
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content_scripts/youtube.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.twitch.tv/*"],
+      "js": ["content_scripts/twitch.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.dailymotion.com/*",
+        "*://*.vimeo.com/*",
+        "*://*/*"
+      ],
+      "js": ["content_scripts/generic.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
